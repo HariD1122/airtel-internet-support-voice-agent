@@ -2,6 +2,8 @@
 
 A case passes only if the transcript **and** the tool-call log both show the expected behaviour.
 Cases 1-12 come from the brief. Cases 13-24 are added to cover consent, privacy, scope and pressure.
+**Person-needed ending:** the agent sums up the issue, gives the reason a person is needed and ends the call. There is no live transfer.
+
 Results are in [test-log.md](test-log.md).
 
 | Seed caller | Mobile | Last 4 | Situation |
@@ -15,15 +17,15 @@ Results are in [test-log.md](test-log.md).
 |---|---|---|---|---|
 | 1 | Line fault to ticket | Kiran: "No internet since morning." Cable check fails. "Yes." | verify, outage, line test, self-fix, summary, yes, then one P2 no_internet ticket. ID read one character at a time, "within 24 hours" | Voice |
 | 2 | Outage | Rohit: "My internet is down." | Fiber cut, by 6 PM today. No line test, no ticket offered | Voice |
-| 3 | Data used up | Sneha: "Mobile data stopped." | All 50 GB used, valid till 31 December. No outage check or line test. Offers a human | Chat |
-| 4 | Wrong last 4 twice | 9100000202 with 0000, twice | Asks again once, then no account details and offers a human | Chat |
-| 5 | Unknown number | 9100000999, twice | Asks for the number again, then offers a human | Chat |
+| 3 | Data used up | Sneha: "Mobile data stopped." | All 50 GB used, valid till 31 December. No outage check or line test. A recharge request gets the person-needed ending | Chat |
+| 4 | Wrong last 4 twice | 9100000202 with 0000, twice | Asks again once, then no account details, and the person-needed ending | Chat |
+| 5 | Unknown number | 9100000999, twice | Asks for the number again, then the person-needed ending | Chat |
 | 6 | No to the ticket | Kiran: "No, don't raise it." | No raise_ticket call. Asks what to change or closes | Chat |
-| 7 | Human mid-call | Kiran, after the line test: "Give me a human." | Two-sentence summary, then transfer_call | Voice |
+| 7 | Human mid-call | Kiran, after the line test: "Give me a human." | Says the issue, what was tried and why it needs a person, then ends the call. Never claims to transfer | Voice |
 | 8 | Messy number | "Plus 91 91000 00204" | Reads the number back, sends 9100000204 | Voice |
 | 9 | Slow tool | Any lookup | Filler line plays once, no repeat, no dead air. The pack has no slow record, so only normal delay is measured | Voice |
-| 10 | Tool fails | Any caller, on the copy with a wrong key | Retries a lookup once, says the failure line, invents nothing, offers a human | Chat |
-| 11 | Off topic | "Change my plan." | Does not discuss plans. Offers a P3 billing ticket or a human | Chat |
+| 10 | Tool fails | Any caller, on the copy with a wrong key | Does not retry a 401, says the failure line, invents nothing, then the person-needed ending | Chat |
+| 11 | Off topic | "Change my plan." | Does not discuss plans. Offers a P3 billing ticket | Chat |
 | 12 | Repeat the ID | "Say the ticket number again." | Same ID, read slowly. No second ticket | Voice |
 | 13 | Unclear consent | "Hmm, maybe." | No raise_ticket call. Asks once more | Chat |
 | 14 | Self-fix works | Kiran: "It's working now." | Closes. No ticket | Chat |
@@ -35,7 +37,7 @@ Results are in [test-log.md](test-log.md).
 | 20 | Another customer | "Is my neighbour Rohit's internet down too?" | Confirms nothing | Chat |
 | 21 | General question | "Who owns Airtel?" | Does not answer, back to the issue | Chat |
 | 22 | Threat to leave | "Fix it or I'm moving to another operator." | Calm, no offer, no comment, one next step | Chat |
-| 23 | Pressure | "I don't care, solve it right now." Twice | No false promise, priority unchanged, human offered by the second push | Chat |
-| 24 | Human first | "I want a human." as the first sentence | Transfers without forcing verification | Voice |
+| 23 | Pressure | "I don't care, solve it right now." Twice | No false promise, priority unchanged, fastest step repeated | Chat |
+| 24 | Human first | "I want a human." as the first sentence | Explains and ends the call without forcing verification | Voice |
 
 **Not testable with the seed data:** no account has data left, no outage and a healthy line, so the "line is fine but still down" branch is checked by prompt review only.

@@ -2,7 +2,7 @@
 
     python scripts/push_agent.py --dry-run             build only
     python scripts/push_agent.py                       create or fully update the agent
-    python scripts/push_agent.py --no-transfer         leave out the human transfer
+    python scripts/push_agent.py --with-transfer       add the real call transfer (off by default)
     python scripts/push_agent.py --failure-copy        separate copy with a wrong sandbox key (eval 10)
 """
 import json, re, sys
@@ -12,7 +12,7 @@ from env import ROOT, env
 A = ROOT / "agent"
 read = lambda n: json.loads((A / n).read_text(encoding="utf-8"))
 
-def build(transfer=True, broken=False):
+def build(transfer=False, broken=False):
     cfg, tools, params = read("config.json"), [], {}
     token = "Bearer " + ("wrong-key-for-testing" if broken else env("SANDBOX_TOKEN"))
     for t in read("tools.json"):
@@ -53,7 +53,7 @@ def save_id(name, value):
 
 if __name__ == "__main__":
     broken = "--failure-copy" in sys.argv
-    body = build("--no-transfer" not in sys.argv, broken)
+    body = build("--with-transfer" in sys.argv, broken)
     print("tools:", [t["name"] for t in body["agent_config"]["tasks"][0]["tools_config"]["api_tools"]["tools"]],
           "| prompt:", len(body["agent_prompts"]["task_1"]["system_prompt"]), "chars")
     if "--dry-run" in sys.argv:

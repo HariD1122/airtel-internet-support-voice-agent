@@ -63,7 +63,7 @@
   },
   {
     "name": "raise_ticket",
-    "description": "Use this only after you read the ticket summary to a verified caller, asked if you should raise it, and their reply was a clear yes. Maybe, hmm or silence is not a yes. Use it once per problem and never retry it. Do not use it when the caller asks for a human; use transfer_call.",
+    "description": "Use this only after you read the ticket summary to a verified caller, asked if you should raise it, and their reply was a clear yes. Maybe, hmm or silence is not a yes. Use it once per problem and never retry it. Do not use it when the caller asks for a human.",
     "pre_call_message": "I am raising a ticket for our technical team now.",
     "parameters": {
       "type": "object",

@@ -9,9 +9,9 @@ An English voice agent for "my internet is not working" calls. It verifies the c
 flowchart TD
   A[Greeting: AI, recorded] --> B[Mobile number, read back]
   B --> C[Last 4 digits] --> D{verify_account}
-  D -- wrong twice --> H[Offer a person]
+  D -- wrong twice --> H[Explain a person is needed, end call]
   D -- verified --> E{Data left?}
-  E -- none --> F[Say data is used up, offer a person]
+  E -- none --> F[Say data is used up, explain a person is needed, end call]
   E -- yes --> G{check_outage}
   G -- outage --> I[Cause and expected fix time]
   G -- none --> J[run_line_test] --> K[One self-fix]
@@ -20,7 +20,7 @@ flowchart TD
   M -- clear yes --> N[raise_ticket, ID read slowly]
   M -- no or maybe --> O[Nothing is created]
 ```
-"I want a human" works at any point: a two-sentence summary, then the transfer.
+"I want a human" works at any point: the agent sums up the issue, says why it needs a person, and ends the call. It does not transfer the call; the Bolna transfer is built but switched off (`--with-transfer`).
 
 ## Architecture
 ```mermaid
@@ -30,7 +30,6 @@ flowchart LR
     STT[Deepgram nova-3] --> LLM[GPT-5.6 Luna] --> TTS[Sarvam Bulbul v3]
   end
   LLM <--> API[Mesa Sandbox telecom API]
-  LLM --> T[Call transfer to a person]
 ```
 There is no backend of our own. The page uses a public web-call key that only starts calls, only from this site, within daily limits.
 
@@ -48,9 +47,9 @@ There is no backend of our own. The page uses a public web-call key that only st
 ## Main choices
 | Choice | Why | Given up |
 |---|---|---|
-| GPT-5.6 Luna, no reasoning | GPT-5.4 mini repeated replies and made up account digits in testing. Same price band | Bolna lists GPT-5.4 mini as faster to first word |
+| GPT-5.6 Luna, low reasoning | GPT-5.4 mini repeated replies and made up account digits. Without reasoning, Luna dropped zeros when reading numbers back. Same price band | About 0.4 s per reply (1.13 s against 0.72 s median, in chat) |
 | Deepgram nova-3, 400 ms pause | People pause while reading out digits | A little speed on every turn |
-| Lookups retried once, tickets never | A second try can create a second ticket | A failed ticket goes to a person |
+| Lookups retried once, tickets never | A second try can create a second ticket | A caller whose ticket fails must contact support again |
 | Errors returned with status 200 | The model always sees the error text and can react | The status code is inside the body |
 | Outage callers are not offered a ticket | The fix time already answers them | They get a P3 ticket only if they ask |
 | English only | One language done well in the time available | Hindi callers |

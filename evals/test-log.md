@@ -60,6 +60,7 @@ The caller says goodbye, needs nothing else, has working internet, asks for a pe
 |---|---|---|---|---|
 | 11:55 am | Rohit, with a wrong last 4 | Number given in two parts and heard correctly. Failed verification twice, gave the reason and ended by itself. One interruption, recovered | 94 s | $0.11 |
 | 12:05 pm | Rohit, right details | Outage, cause and 6 PM told. One P3 ticket after a clear "yes", ID repeated on request, no opinion on Airtel, ended by itself. Taking the phone number took far too many tries (fixed below) | 344 s | $0.33 |
+| 12:45 pm | Kiran | "Triple zero double zero" and "double three double eight" understood first time. All three checks ran, fault and self-fix told, no opinion on Airtel, nothing shared about Rohit. No ticket: the agent hung up when the caller offered to verify Rohit's number (changed below) | 155 s | $0.17 |
 
 Estimated voice delay on this call: median about 1.0 s, worst about 1.9 s over 8 replies. That adds Bolna's logged first-word times for the model and the voice to the 0.4 s wait after speech and about 0.04 s for transcription.
 
@@ -77,3 +78,8 @@ Estimated voice delay on the 12:05 pm call, same method: median about 1.3 s, wor
 |---|---|
 | Turned down "nine one triple zero double zero two zero one", which was correct, and kept asking the caller to start again | Rules for "double" and "triple", for joining a number given in pieces, and for asking "yes or no" when the caller repeats it. Re-run in chat with the same words: accepted first time |
 | The call ran 344 s, past the 300 s limit set in Bolna | Not fixed. The limit did not stop this web call |
+
+
+Estimated voice delay on the 12:45 pm call, same method: median about 1.1 s, worst about 1.9 s over 12 replies. One interruption, recovered.
+
+**Change after the 12:45 pm call, not tested yet:** one call now covers one account, and nothing is shared about anyone else even if the caller gives their number and last 4 digits. The agent ends a call only with the caller's permission (goodbye, yes to ending, or asking for a human). Bolna ends it after 60 seconds of silence. The third off-topic question and repeated abuse no longer end a call. The overall limit set in Bolna went from 5 to 15 minutes.

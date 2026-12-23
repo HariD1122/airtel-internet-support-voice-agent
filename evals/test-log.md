@@ -66,6 +66,8 @@ Estimated voice delay on this call: median about 1.0 s, worst about 1.9 s over 8
 ## Closing line changed at 11:58 am
 When a person is needed, the agent now says "I will transfer the call to our technical support team" instead of saying it can't transfer. Re-run in chat: wrong last 4 twice, and "I want a human" first. Both gave the reason, said the new line and ended by themselves. The live transfer is still switched off.
 
+At about 12:18 pm the line became "I'm transferring this call to the human agent." Re-run in chat with "I want to talk to a human": said the line and ended by itself.
+
 Estimated voice delay on the 12:05 pm call, same method: median about 1.3 s, worst about 2.6 s over 26 replies.
 
 ## Found on the 12:05 pm voice call

@@ -10,7 +10,7 @@ These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lin
 | 1 | Line fault to ticket | Chat | Pass | 4 tools in order, one P2 ticket after "yes", 24 hours. Voice still to run |
 | 2 | Outage | Chat | Pass | Fiber cut, 6 PM. No line test, no ticket. Voice still to run |
 | 3 | Data used up | Chat | Pass | 50 GB used, valid till 31 December, one tool call. Recharge gets the person-needed ending |
-| 4 | Wrong last 4 twice | Chat | Pass | Two verify calls, nothing shared |
+| 4 | Wrong last 4 twice | Chat, voice | Pass | Two verify calls, nothing shared. Same on a voice call: caller said 4281 instead of 4821 twice |
 | 5 | Unknown number | Chat | Pass | 404 twice, then the person-needed ending |
 | 6 | No to the ticket | Chat | Pass | No raise_ticket call |
 | 7 | Human mid-call | Chat | Pass | Issue, reason, end. Voice still to run |
@@ -54,3 +54,10 @@ The caller says goodbye, needs nothing else, has working internet, asks for a pe
 
 ## Model reply time in chat
 53 replies on the low-reasoning setting: median 0.86 s, worst 1.79 s. This is the language model only. Full voice latency is still to be measured.
+
+## Voice calls
+| Time | Caller | What happened | Length | Cost |
+|---|---|---|---|---|
+| 11:55 am | Rohit, with a wrong last 4 | Number given in two parts and heard correctly. Failed verification twice, gave the reason and ended by itself. One interruption, recovered | 94 s | $0.11 |
+
+Estimated voice delay on this call: median about 1.0 s, worst about 1.9 s over 8 replies. That adds Bolna's logged first-word times for the model and the voice to the 0.4 s wait after speech and about 0.04 s for transcription.

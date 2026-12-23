@@ -61,6 +61,7 @@ The caller says goodbye, needs nothing else, has working internet, asks for a pe
 | 11:55 am | Rohit, with a wrong last 4 | Number given in two parts and heard correctly. Failed verification twice, gave the reason and ended by itself. One interruption, recovered | 94 s | $0.11 |
 | 12:05 pm | Rohit, right details | Outage, cause and 6 PM told. One P3 ticket after a clear "yes", ID repeated on request, no opinion on Airtel, ended by itself. Taking the phone number took far too many tries (fixed below) | 344 s | $0.33 |
 | 12:45 pm | Kiran | "Triple zero double zero" and "double three double eight" understood first time. All three checks ran, fault and self-fix told, no opinion on Airtel, nothing shared about Rohit. No ticket: the agent hung up when the caller offered to verify Rohit's number (changed below) | 155 s | $0.17 |
+| 1:08 pm | Kiran, on the new rules | All checks ran. Refused another customer's details twice, stayed on through off-topic, refund and number-change questions, and used the human transfer line. Failed: asked for a ticket and then a human, it skipped the ticket. Also said "Yes, please go on" to a full number (both changed below) | 264 s | $0.25 |
 
 Estimated voice delay on this call: median about 1.0 s, worst about 1.9 s over 8 replies. That adds Bolna's logged first-word times for the model and the voice to the 0.4 s wait after speech and about 0.04 s for transcription.
 
@@ -85,3 +86,7 @@ Estimated voice delay on the 12:45 pm call, same method: median about 1.1 s, wor
 **Change after the 12:45 pm call, tested in chat, not yet by voice:** one call now covers one account, and nothing is shared about anyone else even if the caller gives their number and last 4 digits. The agent ends a call only with the caller's permission (goodbye, yes to ending, or asking for a human). Bolna ends it after 60 seconds of silence. The third off-topic question and repeated abuse no longer end a call. The overall limit set in Bolna went from 5 to 15 minutes.
 
 **Re-run at about 1 pm on the new rules, in chat:** cases 3, 4, 5, 10 and 20 passed. Case 3 failed the first time: it offered a billing ticket for a recharge, because the ticket tool still listed recharges as billing. That was removed and case 3 passed. In case 20 the caller gave another customer's correct number and last 4 digits, and the agent shared nothing, made no lookup and stayed on the call.
+
+Estimated voice delay on the 1:08 pm call, same method: median about 1.3 s, worst about 2.4 s over 18 replies. Three interruptions, all recovered.
+
+**Change after the 1:08 pm call, tested in chat with the same words, not yet by voice:** a caller who asks for a ticket and a human gets the ticket first, then the transfer line. A full number given with "double" and "triple" is read back at once. The re-run raised one P2 ticket, AT-47837, read the ID out and ended after a yes.

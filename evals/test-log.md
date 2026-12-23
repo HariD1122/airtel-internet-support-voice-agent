@@ -68,6 +68,8 @@ When a person is needed, the agent now says "I will transfer the call to our tec
 
 At about 12:18 pm the line became "I'm transferring this call to the human agent." Re-run in chat with "I want to talk to a human": said the line and ended by itself.
 
+Then "You asked to speak to a person" was replaced, because it sounded impolite, with "As requested to speak to a human person, I'm transferring this call to the human agent." Not re-run yet.
+
 Estimated voice delay on the 12:05 pm call, same method: median about 1.3 s, worst about 2.6 s over 26 replies.
 
 ## Found on the 12:05 pm voice call

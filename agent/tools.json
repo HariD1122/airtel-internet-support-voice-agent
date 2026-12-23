@@ -2,7 +2,7 @@
   {
     "name": "verify_account",
     "description": "Use this only after the caller has confirmed their 10-digit mobile number AND has said the last 4 digits of their account number in this call. Never call it while you are still asking for the digits, and never invent digits. Returns verified, name, pincode and data left. If verified is false, ask for the last 4 digits again. Use at most twice for the same number.",
-    "pre_call_message": "Thank you. One moment while I check your account.",
+    "pre_call_message": "Thank you. Please give me a moment while I check your account.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -26,7 +26,7 @@
   {
     "name": "check_outage",
     "description": "Use this right after verify_account returned verified true and data_left_gb is above 0, with the pincode from that result. Do not use it when data is used up.",
-    "pre_call_message": "Let me check for any network issue in your area.",
+    "pre_call_message": "Thank you. Please give me a moment to check for any network issue in your area.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -45,7 +45,7 @@
   {
     "name": "run_line_test",
     "description": "Use this only when check_outage returned outage false and the internet still does not work. Returns the fault, one self-fix step and a recommended priority. Never use it during an outage or when data is used up.",
-    "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+    "pre_call_message": "I'm running a quick test on your line. Thank you for waiting.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -64,7 +64,7 @@
   {
     "name": "raise_ticket",
     "description": "Use this only after you read the ticket summary to a verified caller, asked if you should raise it, and their reply was a clear yes. Maybe, hmm or silence is not a yes. Use it once per problem and never retry it. Do not use it when the caller asks for a human.",
-    "pre_call_message": "I am raising a ticket for our technical team now.",
+    "pre_call_message": "Thank you. I'm raising a ticket for our technical team now.",
     "parameters": {
       "type": "object",
       "properties": {

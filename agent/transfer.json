@@ -1,0 +1,5 @@
+{
+  "name": "transfer_call",
+  "description": "Use this when the caller asks for a human, person, agent or manager at any point, or accepts your offer to connect one. First say a two-sentence summary of who is calling, the issue and what was tried. Do not use it for a technician visit; that is a ticket.",
+  "pre_call_message": "Please stay on the line while I connect you."
+}

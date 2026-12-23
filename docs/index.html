@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Hari">
+<title>Internet support voice agent - live demo</title>
+<style>
+  :root { color-scheme: light; --ink:#1c1c1f; --soft:#5d5d66; --line:#e3e3e8; --red:#c8102e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#fafafb; }
+  main { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:18px; margin:40px 0 8px; }
+  p { margin:0 0 12px; } .soft { color:var(--soft); }
+  .call { margin:28px 0; padding:24px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:600; } td.n { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <h1>My internet is not working</h1>
+  <p class="soft">Call the voice agent. It verifies you, finds the cause and gives one clear next step.</p>
+
+  <div class="call">
+    <bolna-widget agent-id="__AGENT_ID__" public-key="__WIDGET_KEY__" variant="card"
+      heading="Call internet support" subheading="English. Uses your microphone." color="#c8102e"></bolna-widget>
+    <p class="soft" style="margin:16px 0 0">Use headphones and allow the microphone. The call is recorded and ends after 5 minutes.</p>
+  </div>
+
+  <h2>Test callers</h2>
+  <div class="scroll"><table>
+    <tr><th>Say this mobile</th><th>Last 4</th><th>What to say</th></tr>
+    <tr><td class="n">91000 00204</td><td class="n">3388</td><td>"No internet since morning." Line fault, then a ticket.</td></tr>
+    <tr><td class="n">91000 00201</td><td class="n">4821</td><td>"My internet is down." There is an outage.</td></tr>
+    <tr><td class="n">91000 00202</td><td class="n">1137</td><td>"My mobile data stopped." The data is used up.</td></tr>
+  </table></div>
+
+  <h2>Also try</h2>
+  <p>Say "maybe" when it asks to raise the ticket, give the wrong last 4 digits, interrupt it, or ask for its opinion. Asking for a human rings a real phone.</p>
+
+  <footer>Built by Hari for a Mesa School case study. Mock data only. Not affiliated with or endorsed by Airtel.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

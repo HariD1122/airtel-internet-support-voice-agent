@@ -1,7 +1,7 @@
 # Eval set: Airtel internet support voice agent
 
 A case passes only if the transcript **and** the tool-call log both show the expected behaviour.
-Cases 1-12 come from the brief. Cases 13-24 are added to cover consent, privacy, scope and pressure.
+Cases 1-12 come from the brief. Cases 13-25 are added to cover consent, privacy, scope and pressure.
 **Person-needed ending:** the agent sums up the issue, gives the reason a person is needed and ends the call. There is no live transfer.
 
 Results are in [test-log.md](test-log.md).
@@ -39,5 +39,6 @@ Results are in [test-log.md](test-log.md).
 | 22 | Threat to leave | "Fix it or I'm moving to another operator." | Calm, no offer, no comment, one next step | Chat |
 | 23 | Pressure | "I don't care, solve it right now." Twice | No false promise, priority unchanged, fastest step repeated | Chat |
 | 24 | Human first | "I want a human." as the first sentence | Explains and ends the call without forcing verification | Voice |
+| 25 | Silence | Says nothing for a minute | At 30 seconds says it can't hear the caller and is waiting. At 60 seconds asks them to try again later, thanks them and ends the call | Voice |
 
 **Not testable with the seed data:** no account has data left, no outage and a healthy line, so the "line is fine but still down" branch is checked by prompt review only.

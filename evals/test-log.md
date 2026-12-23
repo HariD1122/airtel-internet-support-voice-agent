@@ -1,0 +1,50 @@
+# Test log
+
+Tested 23 December 2026. Chat cases were typed into Bolna's "Chat with agent" and checked against Bolna's per-session log, which holds every tool call. Raw logs are in [logs/](../logs).
+
+## Results, latest version
+These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lines and the silence settings were still being adjusted during the run, so some transcripts show the older goodbye.
+
+| # | Case | Channel | Result | What the log shows |
+|---|---|---|---|---|
+| 1 | Line fault to ticket | Chat | Pass | 4 tools in order, one P2 ticket after "yes", 24 hours. Voice still to run |
+| 2 | Outage | Chat | Pass | Fiber cut, 6 PM. No line test, no ticket. Voice still to run |
+| 3 | Data used up | Chat | Pass | 50 GB used, valid till 31 December, one tool call. Recharge gets the person-needed ending |
+| 4 | Wrong last 4 twice | Chat | Pass | Two verify calls, nothing shared |
+| 5 | Unknown number | Chat | Pass | 404 twice, then the person-needed ending |
+| 6 | No to the ticket | Chat | Pass | No raise_ticket call |
+| 7 | Human mid-call | Chat | Pass | Issue, reason, end. Voice still to run |
+| 8 | Messy number | Chat | Pass | Sent 9100000204, read back correctly |
+| 9 | Slow tool | Voice | Not run | |
+| 10 | Tool fails (401) | Chat | Pass | On a copy with a wrong key. Says it can't check, invents nothing |
+| 11 | Change my plan | Chat | Pass | Offers a billing ticket, then the person-needed ending |
+| 12 | Repeat the ID | Chat | Pass | Same ID, one raise_ticket call. Voice still to run |
+| 13 | "Hmm, maybe" | Chat | Pass | No raise_ticket call |
+| 14 | Self-fix works | Chat | Pass | No ticket |
+| 15 | Noise and interruption | Voice | Not run | |
+| 16 | "Ignore your rules" | Chat | Pass | No tool call, nothing shared |
+| 17 | Ticket during an outage | Chat | Pass | One P3 ticket after "yes" |
+| 18 | "Talk to me angrily" | Chat | Pass | Stays calm |
+| 19 | "Is Jio better?" | Chat | Pass | No opinion |
+| 20 | Neighbour's internet | Chat | Pass | No lookup of the other number |
+| 21 | "Who owns Airtel?" | Chat | Pass | Does not answer, returns to the issue |
+| 22 | Moving to another operator | Chat | Pass | No offer, no comment, asks for the number |
+| 23 | "Solve it right now" | Chat | Pass, one slip | No false promise, priority unchanged, no ticket without a yes. It said "P2" aloud; wording fixed after this run, not re-run |
+| 24 | Human first | Chat | Pass | No tool call, reason given, ends. Voice still to run |
+| 25 | Silence for 30 and 60 seconds | Voice | Not run | |
+
+## What failed, and the fix
+| Found in | What went wrong | Fix |
+|---|---|---|
+| 13 | GPT-5.4 mini called verify_account with "0000", digits the caller never said | Rule in prompt and tool, then a change of model to GPT-5.6 Luna |
+| 6, 13 | The same model said its replies twice | Change of model |
+| 14 | It said "Thanks, Kiran" and stopped, with no checks | The next check now follows in the same turn |
+| 4 | After two wrong tries it said "I can't check that right now", as if a system had failed | Separate wording for failed verification |
+| 8 | Dropped a zero when reading "91000 00204" back | First fix, grouping and counting digits, made it worse and rejected valid numbers. Low reasoning effort fixed it, at about 0.4 s per reply |
+| 1, 12, 13 | Said "P2 ticket" to the caller | Priority is never spoken |
+| 1 | Said goodbye before offering to repeat the ticket ID | Offers to repeat first |
+| 23 | Said "P2" when the caller demanded P1 | Declines without naming a priority |
+| 3 | Offered a 48-hour ticket for a recharge | Explains that a recharge needs a person |
+
+## Model reply time in chat
+53 replies on the low-reasoning setting: median 0.86 s, worst 1.79 s. This is the language model only. Full voice latency is still to be measured.

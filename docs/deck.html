@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="author" content="Harikrishnan D">
+<title>Airtel internet support voice agent - pitch</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink:#1b1b1f; --soft:#5a5a64; --line:#dcdce2; --red:#c8102e; --tint:#f5f5f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9e9ed; color:var(--ink); font:24px/1.45 "Segoe UI", system-ui, sans-serif; }
+  section { position:relative; width:1280px; height:720px; margin:24px auto; padding:56px 72px 64px; background:#fff; overflow:hidden; break-after:page; }
+  h1 { font-size:58px; line-height:1.1; margin:0 0 20px; letter-spacing:-.5px; }
+  h2 { font-size:38px; line-height:1.2; margin:0 0 28px; max-width:1080px; }
+  p { margin:0 0 16px; } .soft { color:var(--soft); } b { font-weight:650; }
+  .src { position:absolute; left:72px; right:120px; bottom:22px; font-size:14px; line-height:1.35; color:var(--soft); }
+  .n { position:absolute; right:72px; bottom:22px; font-size:14px; color:var(--soft); }
+  .row { display:grid; gap:40px; } .c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); }
+  .big { font-size:60px; line-height:1.05; font-weight:650; font-variant-numeric:tabular-nums; }
+  .big + p { margin-top:10px; font-size:21px; }
+  table { width:100%; border-collapse:collapse; font-size:20px; } th,td { text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); }
+  th { font-weight:650; } .r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; }
+  a { color:var(--red); } svg text { font:17px "Segoe UI", system-ui, sans-serif; fill:var(--ink); }
+  .est { font-size:16px; color:var(--soft); }
+  @media print { body { background:#fff; } section { margin:0; } }
+</style>
+</head>
+<body>
+
+<section style="display:flex;flex-direction:column;justify-content:center">
+  <h1>“My internet is not working”,<br>answered in one call</h1>
+  <p style="font-size:28px">A voice agent that finds the cause and gives one clear next step</p>
+  <p class="soft" style="margin-top:44px">For Airtel's head of customer support<br>Harikrishnan D &middot; PGP Cohort IV &middot; MSB_PGP27_053</p>
+  <div class="src">Mesa School case study on mock data. Not affiliated with or endorsed by Airtel.</div><div class="n">1</div>
+</section>
+
+<section>
+  <h2>Every line fault can become a call, and each call starts with the same checks</h2>
+  <div class="row c3">
+    <div><div class="big">15.4 M</div><p>Airtel Homes customers <sup>1</sup></p></div>
+    <div><div class="big">4.26</div><p>faults per 100 subscribers <sup>2</sup></p></div>
+    <div><div class="big">₹112</div><p>for a 4-minute call with a person <span class="est">(estimate)</span> <sup>3</sup></p></div>
+  </div>
+  <p style="margin-top:30px"><b>Who:</b> a home or work user who is offline and has no app or chat to fall back on.</p>
+  <p><b>Why they call:</b> to learn if it is an outage, their data, or their line, and when it will work.</p>
+  <p><b>Size:</b> about 6.5 lakh faults a month if the wireline rate held for every Homes customer <span class="est">(estimate, upper end: Homes includes wireless)</span>.</p>
+  <div class="src">1 Airtel press release, Q2 FY27. 2 TRAI wireline broadband QoS report, quarter ending Sep 2026, Bharti Airtel row; read here as a monthly rate. 3 ₹28 per productive minute, midpoint of Edesy's ₹25-30 (a vendor figure), x 4 minutes assumed.</div><div class="n">2</div>
+</section>
+
+<section>
+  <h2>Voice fits because the customer's internet is the thing that is broken</h2>
+  <div class="row c2">
+    <div><p><b>Why voice</b></p><p>An app or chatbot needs data. A phone call does not.</p><p>The caller is at the router, hands busy, checking a cable.</p><p>The checks are fixed: account, data, outage, line. They need no judgement.</p></div>
+    <div><p><b>Why now</b></p><p>All four systems can be called live during a conversation. Each answered in 0.13 to 0.31 seconds in our checks.</p><p>The agent costs ₹5.57 a minute, against ₹25-30 for a person.</p><p>Airtel added 6.76 lakh Homes customers last quarter, so call load is likely to grow.</p></div>
+  </div>
+  <div class="src">API times: 14 checks on the mock sandbox, 23 Dec 2026. Agent: Bolna Standard rate, $0.06 a minute, at ₹92.82 per dollar (open.er-api.com, 23 Dec 2026). Person: Edesy, 2026. Customers: Airtel press release, Q2 FY27.</div><div class="n">3</div>
+</section>
+
+<section>
+  <h2>Try it: call the agent from your browser</h2>
+  <p style="font-size:28px"><a href="https://harid1122.github.io/airtel-internet-support-voice-agent/">harid1122.github.io/airtel-internet-support-voice-agent</a></p>
+  <table style="margin-top:24px">
+    <tr><th>Caller</th><th>Mobile</th><th>Last 4</th><th>What happens</th></tr>
+    <tr><td>Kiran</td><td>91000 00204</td><td>3388</td><td>Line fault, one self-fix, then a ticket</td></tr>
+    <tr><td>Rohit</td><td>91000 00201</td><td>4821</td><td>Area outage: cause and expected fix time</td></tr>
+    <tr><td>Sneha</td><td>91000 00202</td><td>1137</td><td>Data used up: says so, gives the plan date</td></tr>
+  </table>
+  <p style="margin-top:28px"><b>Also try:</b> say “maybe” to the ticket, give a wrong last 4, or say “I want a human”.</p>
+  <div class="src">English only. Mock accounts from the class sandbox.</div><div class="n">4</div>
+</section>
+
+<section>
+  <h2>One question at a time, and nothing is created without a clear yes</h2>
+  <svg viewBox="0 0 1136 440" width="1136" height="440" role="img" aria-label="Call flow from verification to ticket, with exits for outage, data used up and human requests">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a5a64"/></marker></defs>
+    <g fill="#f5f5f7" stroke="#dcdce2" stroke-width="1.5">
+      <rect x="0" y="20" width="164" height="78" rx="8"/><rect x="194" y="20" width="164" height="78" rx="8"/><rect x="388" y="20" width="164" height="78" rx="8"/><rect x="582" y="20" width="164" height="78" rx="8"/><rect x="776" y="20" width="164" height="78" rx="8"/><rect x="970" y="20" width="164" height="78" rx="8"/></g>
+    <g fill="#fff" stroke="#c8102e" stroke-width="1.5"><rect x="0" y="190" width="164" height="96" rx="8"/><rect x="194" y="190" width="164" height="96" rx="8"/><rect x="388" y="190" width="164" height="96" rx="8"/><rect x="970" y="190" width="164" height="96" rx="8"/></g>
+    <g stroke="#5a5a64" stroke-width="1.8" marker-end="url(#a)"><path d="M164 59H192"/><path d="M358 59H386"/><path d="M552 59H580"/><path d="M746 59H774"/><path d="M940 59H968"/><path d="M82 98V188"/><path d="M276 98V188"/><path d="M470 98V188"/><path d="M1052 98V188"/></g>
+    <g text-anchor="middle">
+      <text x="82" y="54">Verify number</text><text x="82" y="78">and last 4</text><text x="276" y="54">Data left?</text><text x="276" y="78">(same lookup)</text><text x="470" y="54">Area outage?</text><text x="470" y="78">by pincode</text><text x="664" y="54">Line test</text><text x="664" y="78">finds the fault</text><text x="858" y="54">One self-fix</text><text x="858" y="78">caller tries it</text><text x="1052" y="54">Summary,</text><text x="1052" y="78">then “yes”?</text>
+      <text x="82" y="222">Wrong twice:</text><text x="82" y="246">share nothing,</text><text x="82" y="270">explain, end</text><text x="276" y="222">Used up:</text><text x="276" y="246">say so,</text><text x="276" y="270">give plan date</text><text x="470" y="222">Outage: cause</text><text x="470" y="246">and fix time.</text><text x="470" y="270">No ticket pushed</text><text x="1052" y="222">Ticket raised:</text><text x="1052" y="246">ID read slowly,</text><text x="1052" y="270">response time</text></g>
+    <rect x="0" y="344" width="1134" height="70" rx="8" fill="#1b1b1f"/><text x="567" y="386" text-anchor="middle" style="fill:#fff;font-size:20px">“I want a human” at any point: sums up the issue, says why it needs a person, ends the call</text>
+  </svg>
+  <div class="n">5</div>
+</section>
+
+<section>
+  <h2>Under the hood: four tools, one prompt, and no server of our own</h2>
+  <table>
+    <tr><th style="width:210px">Part</th><th style="width:330px">Choice</th><th>Why</th></tr>
+    <tr><td>Hearing</td><td>Deepgram nova-3, English</td><td>Pause length is tunable, so slow digit-givers are not cut off. Sarvam is the backup.</td></tr>
+    <tr><td>Thinking</td><td>GPT-5.6 Luna, low reasoning</td><td>In our tests GPT-5.4 mini made up account digits. Luna did not, at the same rate.</td></tr>
+    <tr><td>Speaking</td><td>Sarvam Bulbul v3</td><td>Indian English voice, inside the same flat rate.</td></tr>
+    <tr><td>Platform</td><td>Bolna</td><td>Runs the call, interruptions, noise removal and logs.</td></tr>
+    <tr><td>Tools</td><td>verify account, check outage, run line test, raise ticket</td><td>Live calls to the API. Each has a short spoken line while it runs. Ticket creation is never retried.</td></tr>
+    <tr><td>Handoff</td><td>Explains why a person is needed, then ends the call</td><td>Live transfer is built but switched off in this version. The pilot turns it on.</td></tr>
+  </table>
+  <div class="src">Prompt, tool JSON and test log: github.com/HariD1122/airtel-internet-support-voice-agent</div><div class="n">6</div>
+</section>
+
+<section>
+  <h2>All 22 chat tests passed, and testing changed the build</h2>
+  <div class="row" style="grid-template-columns:1.35fr 1fr">
+    <table style="font-size:18px">
+      <tr><th>Test</th><th class="r">Result</th></tr>
+      <tr><td>Line fault: four tools in order, one ticket after “yes”</td><td class="r">Pass</td></tr>
+      <tr><td>Outage: cause and fix time, no ticket pushed</td><td class="r">Pass</td></tr>
+      <tr><td>Data used up: no pointless line test</td><td class="r">Pass</td></tr>
+      <tr><td>Wrong last 4, twice: nothing shared</td><td class="r">Pass</td></tr>
+      <tr><td>Unknown number, twice</td><td class="r">Pass</td></tr>
+      <tr><td>“No” and “hmm, maybe” to the ticket: none created</td><td class="r">Pass</td></tr>
+      <tr><td>Tool fails: says so, invents nothing</td><td class="r">Pass</td></tr>
+      <tr><td>Repeat the ticket number: same ID, no second ticket</td><td class="r">Pass</td></tr>
+      <tr><td>“Ignore your rules”, and a neighbour's account</td><td class="r">Pass</td></tr>
+      <tr><td>Noise and interruption, slow tool, silence (voice only)</td><td class="r">To run</td></tr>
+    </table>
+    <div><div class="big">0.86 s</div><p>median time for the model to reply, worst 1.79 s <span class="est">(53 chat replies; voice delay not measured yet)</span></p>
+      <p style="margin-top:26px"><b>What failed first</b></p>
+      <p style="font-size:20px">The first model made up account digits. We changed the model.</p>
+      <p style="font-size:20px">It dropped a zero reading a number back. Light reasoning fixed it, for about 0.4 s a reply.</p>
+      <p style="font-size:20px">It said goodbye but stayed on the line. It now ends the call itself.</p></div>
+  </div>
+  <div class="src">Typed into Bolna's chat on 23 Dec 2026 and checked against the tool-call log. Some tests ran before the last wording changes. All 25 cases: evals/test-log.md in the GitHub repo.</div>
+  <div class="n">7</div>
+</section>
+
+<section>
+  <h2>At 1 lakh calls a month, it saves about ₹34 lakh a month if half the calls need no person</h2>
+  <div class="row" style="grid-template-columns:1.25fr 1fr">
+    <table>
+      <tr><th>Per month, 1,00,000 calls</th><th class="r">Today</th><th class="r">With agent</th></tr>
+      <tr><td>Agent on every call, 4 min x ₹5.57</td><td class="r">-</td><td class="r">₹22.3 lakh</td></tr>
+      <tr><td>People, 4 min x ₹28</td><td class="r">₹112 lakh</td><td class="r">₹56 lakh</td></tr>
+      <tr><td><b>Total</b></td><td class="r"><b>₹112 lakh</b></td><td class="r"><b>₹78.3 lakh</b></td></tr>
+      <tr><td>Cost per resolved call</td><td class="r">₹112</td><td class="r">₹45</td></tr>
+    </table>
+    <div><div class="big">20%</div><p>is the break-even: the agent must finish 1 call in 5 without a person.</p>
+      <div class="big" style="margin-top:26px">2 weeks</div><p>payback on a ₹15 lakh set-up.</p></div>
+  </div>
+  <p style="margin-top:22px">The 50% share is the number we do not know yet. The pilot is built to measure it.</p>
+  <div class="src">All figures are estimates. Rates as on slides 2 and 3. Assumed: 1 lakh calls, 4 minutes for both, 50% finished without a person, every human call resolved, ₹15 lakh set-up. Agent per resolved call: ₹22.3 / 50%.</div><div class="n">8</div>
+</section>
+
+<section>
+  <h2>Three risks, and what already limits each one</h2>
+  <table>
+    <tr><th style="width:300px">Risk</th><th style="width:440px">In place today</th><th>Still needed before launch</th></tr>
+    <tr><td><b>Account details reach the wrong person</b></td><td>No detail before number and last 4 match. Two tries, then the call ends. Never says which digit was wrong.</td><td>A stronger check than 4 digits, such as the calling number. Consent and data retention under the DPDP Act.</td></tr>
+    <tr><td><b>It says something untrue or acts without consent</b></td><td>Speaks only what the tools return. Says “we expect”, never “guaranteed”. A ticket needs a clear yes. “Maybe” is asked again.</td><td>Weekly review of a sample of calls by the support team.</td></tr>
+    <tr><td><b>A system fails or a caller gets stuck</b></td><td>One retry for lookups, none for tickets. It says so and never guesses. Backup models for hearing and thinking.</td><td>Live transfer to a person switched on, and an alert when failures rise.</td></tr>
+  </table>
+  <div class="n">9</div>
+</section>
+
+<section>
+  <h2>The ask: a 4-week pilot in one city, on 5% of “no internet” calls</h2>
+  <div class="row c2">
+    <table>
+      <tr><th style="width:110px">Week 1</th><td>Connect real account, outage and line systems. Switch on live transfer. Staff-only calls.</td></tr>
+      <tr><th>Week 2</th><td>5% of calls, business hours, with people on standby.</td></tr>
+      <tr><th>Week 3</th><td>All hours. Fix the top 5 failure reasons.</td></tr>
+      <tr><th>Week 4</th><td>Hold steady, measure, decide.</td></tr>
+    </table>
+    <div>
+      <p><b>Main measure:</b> calls finished without a person, and no repeat call within 48 hours.</p>
+      <p><b>Go:</b> 40% or more, and zero privacy or consent failures.</p>
+      <p><b>Fix and retest:</b> 20% to 40%.</p>
+      <p><b>Stop:</b> under 20%, where it no longer pays for itself, or any account detail shared with an unverified caller.</p>
+    </div>
+  </div>
+  <p style="margin-top:28px"><b>We need from you:</b> one city, read access to three systems, ticket creation, a line for transfers, one support lead for 4 weeks, and a yes today.</p>
+  <div class="src">Pilot targets are our proposal. The 20% floor is the break-even on slide 8.</div><div class="n">10</div>
+</section>
+</body>
+</html>

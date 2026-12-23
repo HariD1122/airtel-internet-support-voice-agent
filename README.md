@@ -9,9 +9,9 @@ An English voice agent for "my internet is not working" calls. It verifies the c
 flowchart TD
   A[Greeting: AI, recorded] --> B[Mobile number, read back]
   B --> C[Last 4 digits] --> D{verify_account}
-  D -- wrong twice --> H[Explain a person is needed, end call]
+  D -- wrong twice --> H[Share nothing, offer to transfer to a person]
   D -- verified --> E{Data left?}
-  E -- none --> F[Say data is used up, explain a person is needed, end call]
+  E -- none --> F[Say data is used up; a recharge needs a person]
   E -- yes --> G{check_outage}
   G -- outage --> I[Cause and expected fix time]
   G -- none --> J[run_line_test] --> K[One self-fix]
@@ -21,6 +21,8 @@ flowchart TD
   M -- no or maybe --> O[Nothing is created]
 ```
 "I want a human" works at any point: the agent sums up the issue, says why it needs a person, says it is transferring the call to the human agent, and ends the call. In this version nobody is connected; the live Bolna transfer is built but switched off (`--with-transfer`).
+
+The agent hangs up only with the caller's permission. Bolna ends the call after 60 seconds of silence, with a 15-minute safety limit. One call covers one account, and nothing is shared about anyone else's.
 
 ## Architecture
 ```mermaid
@@ -41,6 +43,7 @@ There is no backend of our own. The page uses a public web-call key that only st
 | [agent/config.json](agent/config.json) | Models, voice, timing |
 | [evals/eval-set.md](evals/eval-set.md) | 25 test cases |
 | [evals/test-log.md](evals/test-log.md) | Results, failures and fixes |
+| [NOTE.md](NOTE.md) | One-page note: delay, cost, business case |
 | [scripts/](scripts) | API check, agent push, reports, secret scan |
 
 ## Main choices

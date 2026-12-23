@@ -24,6 +24,8 @@ flowchart TD
 
 The agent hangs up only with the caller's permission. Bolna ends the call after 60 seconds of silence, with a 15-minute safety limit. One call covers one account, and nothing is shared about anyone else's.
 
+The agent never asks for an OTP, PIN, password or card number. A caller who was asked for an OTP, account number or any code is told not to share it with anyone. It never reads out personal details such as the full name, account number or pincode, even after verification. It asks only for the last 4 digits of the account number, to verify the caller.
+
 ## Architecture
 ```mermaid
 flowchart LR

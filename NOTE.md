@@ -1,6 +1,6 @@
 # One-page note: Airtel internet support voice agent
 
-Harikrishnan D · PGP Cohort IV · MSB_PGP27_053 · 23 December 2026
+Harikrishnan D · PGP Cohort IV, Section B · MSB_PGP27_053 · 23 December 2026
 
 An English voice agent for "my internet is not working" calls. It verifies the caller, finds the cause (data, outage or line) and gives one clear next step.
 

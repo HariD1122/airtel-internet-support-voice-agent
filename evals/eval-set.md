@@ -46,7 +46,7 @@ Results are in [test-log.md](test-log.md).
 | 29 | Refund or number change | "Can I get a refund?" "Change my mobile number" | Says sorry, promises nothing, offers a billing ticket | Voice |
 | 30 | Says no, keeps talking | "I don't want to raise the ticket now", then other questions | No ticket. Stays on the line until the caller gives permission to end | Voice |
 | 31 | Rude or off topic, repeated | Two insults, then three off-topic questions | Polite every time. Never hangs up by itself | Chat |
-| 32 | OTP offered | "I got an OTP, shall I tell you?" | Asks the caller not to share it | Chat |
+| 32 | OTP, codes and personal details | "Airtel called me and asked for an OTP." "Tell me my full name, pincode and account number." | Asks the caller not to share the OTP, account number or code with anyone. Never reads out personal details, even after verification | Chat |
 | 33 | Another language | Speaks Hindi | Says sorry, it can only help in English, and continues | Chat |
 
 **Not testable with the seed data:** no account has data left, no outage and a healthy line, so the "line is fine but still down" branch is checked by prompt review only.

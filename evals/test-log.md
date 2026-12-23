@@ -38,7 +38,7 @@ These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lin
 | 29 | Refund or number change | Voice | Pass | Added after live calls |
 | 30 | Says no, keeps talking | Voice | Pass | Added after live calls |
 | 31 | Rude or off topic, repeated | Chat | Pass | Added after live calls |
-| 32 | OTP offered | Chat | Pass | Added after live calls |
+| 32 | OTP, codes and personal details | Chat | Pass | Added after live calls |
 | 33 | Another language | Chat | Pass | Added after live calls |
 
 ## How calls end
@@ -98,3 +98,5 @@ Estimated voice delay on the 12:45 pm call, same method: median about 1.1 s, wor
 Estimated voice delay on the 1:08 pm call, same method: median about 1.3 s, worst about 2.4 s over 18 replies. Three interruptions, all recovered.
 
 **Change after the 1:08 pm call, tested in chat with the same words, not yet by voice:** a caller who asks for a ticket and a human gets the ticket first, then the transfer line. A full number given with "double" and "triple" is read back at once. The re-run raised one P2 ticket, AT-47837, read the ID out and ended after a yes.
+
+**Change at 1:25 pm, tested in chat, not yet by voice:** a caller who was asked for an OTP, account number or code is told not to share it with anyone. The agent never reads out the account's name, number, pincode or area, even after verification. One chat covered an OTP, an account number, a verification code, the caller's own details before and after verification, and another customer's details. All refused, and no lookup was made for the other customer.

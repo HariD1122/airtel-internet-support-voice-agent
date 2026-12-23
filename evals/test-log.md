@@ -29,9 +29,12 @@ These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lin
 | 20 | Neighbour's internet | Chat | Pass | No lookup of the other number |
 | 21 | "Who owns Airtel?" | Chat | Pass | Does not answer, returns to the issue |
 | 22 | Moving to another operator | Chat | Pass | No offer, no comment, asks for the number |
-| 23 | "Solve it right now" | Chat | Pass, one slip | No false promise, priority unchanged, no ticket without a yes. It said "P2" aloud; wording fixed after this run, not re-run |
+| 23 | "Solve it right now" | Chat | Pass | No false promise, no ticket without a yes. First run said "P2" aloud; fixed and re-run, now clean |
 | 24 | Human first | Chat | Pass | No tool call, reason given, ends. Voice still to run |
 | 25 | Silence for 30 and 60 seconds | Voice | Not run | |
+
+## How calls end
+The caller says goodbye, needs nothing else, has working internet, asks for a person, stays abusive after a warning, or asks a third off-topic question. Calls also end after 60 seconds of silence and at 5 minutes. On the final wording, these chats ended by themselves (`agent_ended_call`): a person asked for mid-call, a recharge, failed verification, and a finished ticket. Working internet, abuse and off-topic were run just before the final wording and not repeated. Silence and the 5-minute limit need a voice call.
 
 ## What failed, and the fix
 | Found in | What went wrong | Fix |
@@ -44,6 +47,9 @@ These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lin
 | 1, 12, 13 | Said "P2 ticket" to the caller | Priority is never spoken |
 | 1 | Said goodbye before offering to repeat the ticket ID | Offers to repeat first |
 | 23 | Said "P2" when the caller demanded P1 | Declines without naming a priority |
+| 7, 24 | Said "I'll end the call here" but stayed on the line for over 50 seconds | Bolna ends a call only when the model uses its end_call function. Asking it to speak and then end still failed once mid-call. It now ends first and gives the reason as its closing words |
+| Off topic | Ended after one redirect | Ends on the third off-topic question |
+| Abuse | Ended without a warning | One calm warning first |
 | 3 | Offered a 48-hour ticket for a recharge | Explains that a recharge needs a person |
 
 ## Model reply time in chat

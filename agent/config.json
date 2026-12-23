@@ -82,7 +82,7 @@
         "incremental_delay": 400,
         "noise_cancellation_level": 85,
         "hangup_after_LLMCall": true,
-        "call_cancellation_prompt": "End the call in either of these cases: the caller has clearly said goodbye or that they need nothing else; or the agent has said it will end the call here. Never end it while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, or during a tool call.",
+        "call_cancellation_prompt": "End the call when ANY ONE of these is true. Call the function first, then speak the closing words from your instructions.\n1. The caller has clearly said goodbye.\n2. The caller has said they need nothing else after the agent gave the next step, the outage time or the ticket number.\n3. The agent has already said its closing goodbye.\n4. The caller said the internet is working again and needs nothing else.\n5. The caller asks for a human, person, agent or manager at any point, or the case needs a person from the support team.\n6. The caller is abusive again after one calm warning.\n7. The caller asks a third off-topic question after two redirects.\nNever end the call while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, or during another tool call.",
         "call_hangup_message": "If you still need help, please try again later. Thank you for calling Airtel internet support. Goodbye.",
         "check_user_online_message": "I'm sorry, I can't hear you. I'm here and waiting for your reply. Please take your time."
       }

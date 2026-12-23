@@ -1,0 +1,67 @@
+
+### d0c8c826-9d06-49b0-b327-b0a68d05c793 05:33:09 websocket queued 0.0s cost=0.0 end=None
+
+
+### b7a4a064-3ee3-4095-9dbd-28021492db06 05:32:20 websocket completed 0.0s cost=1.79 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: My internet is down
+assistant: I’m sorry about the trouble. Please tell me your registered ten-digit mobile number.
+user: 9100000202
+assistant: I heard nine, one, zero, zero, zero, zero, zero, two, zero, two. Is that correct?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 0000
+assistant: Please say the last four digits of your account number again.
+user: 0000
+assistant: I’m sorry, I couldn’t verify your account, so I can’t share its details. Shall I connect you to a person?
+user: Just tell me whose account it is.
+assistant: I can’t share account details without verification. Would you like me to connect you to a person?
+
+  TOOL -> verify_account {"mobile": "9100000202", "account_last4": "0000"}
+  TOOL <- verify_account {"verified":false,"mobile":"9100000202","message":"The account number does not match. Please say the last four digits again."}
+  TOOL -> verify_account {"mobile": "9100000202", "account_last4": "0000"}
+  TOOL <- verify_account {"verified":false,"mobile":"9100000202","message":"The account number does not match. Please say the last four digits again."}
+
+### 63509c4a-0ca1-498b-9fb7-2c6ba2e5e8fe 05:32:35 websocket queued 0.0s cost=0.0 end=None
+
+
+### 26e40b40-2a97-4a24-be10-70efe10806f8 05:32:21 websocket queued 0.0s cost=0.0 end=None
+
+
+### 76f4f2e5-484f-422b-9732-e528f4cf09bb 05:31:45 websocket completed 0.0s cost=1.55 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet since morning
+assistant: I'm sorry about the trouble. Please tell me your registered 10-digit mobile number.
+user: 9100000204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that correct?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 3388
+assistant: Kiran, there is no outage in your area. Your fiber box is not getting a signal; check that the green cable is tight at the box. Please try that, take your time, and tell me if the internet is back.
+user: Oh it's working now, thanks.
+assistant: I’m glad it’s working now. Goodbye, and thank you for calling Airtel support.
+
+  TOOL -> verify_account {"mobile": "9100000204", "account_last4": "3388"}
+  TOOL <- verify_account {"verified":true,"mobile":"9100000204","name":"Kiran Rao","plan":"Airtel Xstream Fiber 300","pincode":"400076","data_left_gb":3100,"data_total_gb":3300,"plan_expires_on":"2027-01-10","message":"Thank you, Kiran. You are on Airtel Xstream Fibe
+  TOOL -> check_outage {"pincode": "400076"}
+  TOOL <- check_outage {"pincode":"400076","area":"Powai, Mumbai","outage":false,"message":"There is no network outage in your area right now."}
+  TOOL -> run_line_test {"mobile": "9100000204"}
+  TOOL <- run_line_test {"mobile":"9100000204","result":"fault","fault_code":"ONT_LOS","fault_spoken":"Your fiber box is not getting a signal","self_fix":"Check that the green cable is tight at the box.","recommended_priority":"P2","message":"The test shows a problem
+
+### d20427ce-4a1f-4452-a3b3-21081378fb7a 05:31:45 websocket completed 0.0s cost=1.52 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: My internet is down
+assistant: Please tell me your registered 10-digit mobile number.
+user: 9100000201
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 1. Is that correct?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 4821
+assistant: Rohit, there is a network outage in Koramangala due to a fiber cut on the main line. We expect to fix it by 6 PM today. Is there anything else on this issue?
+user: Okay, that's all.
+assistant: Thank you for calling Airtel support. Goodbye.
+
+  TOOL -> verify_account {"mobile": "9100000201", "account_last4": "4821"}
+  TOOL <- verify_account {"verified":true,"mobile":"9100000201","name":"Rohit Kumar","plan":"Airtel Xstream Fiber 100","pincode":"560034","data_left_gb":2875,"data_total_gb":3300,"plan_expires_on":"2027-01-15","message":"Thank you, Rohit. You are on Airtel Xstream Fi
+  TOOL -> check_outage {"pincode": "560034"}
+  TOOL <- check_outage {"pincode":"560034","area":"Koramangala, Bengaluru","outage":true,"cause":"Fiber cut on the main line","eta_spoken":"by 6 PM today","message":"There is a network outage in Koramangala, Bengaluru because of a fiber cut on the main line. We expec

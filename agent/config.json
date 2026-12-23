@@ -2,43 +2,89 @@
   "agent_name": "Airtel Internet Support",
   "agent_welcome_message": "Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?",
   "agent_type": "other",
-  "tasks": [{
-    "task_type": "conversation",
-    "toolchain": {"execution": "parallel", "pipelines": [["transcriber", "llm", "synthesizer"]]},
-    "tools_config": {
-      "llm_agent": {
-        "agent_type": "simple_llm_agent",
-        "agent_flow_type": "streaming",
-        "llm_config": {
-          "provider": "openai", "family": "openai", "model": "gpt-4.1-mini",
-          "temperature": 0.2, "max_tokens": 150,
-          "fallbacks": [{"provider": "azure", "model": "azure/gpt-4.1-mini"}]
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "tools_config": {
+        "llm_agent": {
+          "agent_type": "simple_llm_agent",
+          "agent_flow_type": "streaming",
+          "llm_config": {
+            "provider": "openai",
+            "family": "openai",
+            "model": "gpt-5.6-luna",
+            "temperature": 1,
+            "max_tokens": 200,
+            "fallbacks": [
+              {
+                "provider": "azure",
+                "model": "azure/gpt-5.4-mini"
+              }
+            ],
+            "reasoning_effort": "none",
+            "verbosity": "low"
+          }
+        },
+        "transcriber": {
+          "provider": "deepgram",
+          "model": "nova-3",
+          "language": "en",
+          "stream": true,
+          "encoding": "linear16",
+          "sampling_rate": 16000,
+          "endpointing": 400,
+          "keywords": "Airtel,Xstream Fiber,pincode,router,outage,ticket",
+          "fallbacks": [
+            {
+              "provider": "sarvam",
+              "model": "saaras:v3"
+            }
+          ]
+        },
+        "synthesizer": {
+          "provider": "sarvam",
+          "stream": true,
+          "caching": true,
+          "buffer_size": 200,
+          "audio_format": "wav",
+          "provider_config": {
+            "voice": "Priya",
+            "voice_id": "priya",
+            "model": "bulbul:v3",
+            "language": "en"
+          }
+        },
+        "input": {
+          "provider": "plivo",
+          "format": "wav"
+        },
+        "output": {
+          "provider": "plivo",
+          "format": "wav"
         }
       },
-      "transcriber": {
-        "provider": "deepgram", "model": "nova-3", "language": "en", "stream": true,
-        "encoding": "linear16", "sampling_rate": 16000, "endpointing": 400,
-        "keywords": "Airtel,Xstream Fiber,pincode,router,outage,ticket",
-        "fallbacks": [{"provider": "sarvam", "model": "saaras:v3"}]
-      },
-      "synthesizer": {
-        "provider": "sarvam", "stream": true, "caching": true, "buffer_size": 200, "audio_format": "wav",
-        "provider_config": {"voice": "Priya", "voice_id": "priya", "model": "bulbul:v3", "language": "en"}
-      },
-      "input": {"provider": "plivo", "format": "wav"},
-      "output": {"provider": "plivo", "format": "wav"}
-    },
-    "task_config": {
-      "hangup_after_silence": 25,
-      "check_if_user_online": true,
-      "trigger_user_online_message_after": 12,
-      "call_terminate": 300,
-      "number_of_words_for_interruption": 2,
-      "incremental_delay": 400,
-      "noise_cancellation_level": 85,
-      "hangup_after_LLMCall": true,
-      "call_cancellation_prompt": "End the call only when the caller has clearly said goodbye, or has said they need nothing else after the agent gave the next step, or the agent has already said its closing goodbye. Never end it while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, during a tool call, or while connecting to a person.",
-      "call_hangup_message": "Thank you for calling Airtel internet support. Goodbye."
+      "task_config": {
+        "hangup_after_silence": 25,
+        "check_if_user_online": true,
+        "trigger_user_online_message_after": 12,
+        "call_terminate": 300,
+        "number_of_words_for_interruption": 2,
+        "incremental_delay": 400,
+        "noise_cancellation_level": 85,
+        "hangup_after_LLMCall": true,
+        "call_cancellation_prompt": "End the call only when the caller has clearly said goodbye, or has said they need nothing else after the agent gave the next step, or the agent has already said its closing goodbye. Never end it while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, during a tool call, or while connecting to a person.",
+        "call_hangup_message": "Thank you for calling Airtel internet support. Goodbye."
+      }
     }
-  }]
+  ]
 }

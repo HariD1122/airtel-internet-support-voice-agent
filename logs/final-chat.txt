@@ -1,0 +1,219 @@
+
+### db91d815-ab05-42cf-be27-35041a6ddd48 05:42:49 websocket queued 0.0s cost=0.0 end=None
+
+
+### 5d223e08-83e3-447f-8ed4-956577f64ce7 05:41:54 websocket completed 0.0s cost=2.52 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: My internet is not working since morning.
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: 9100000204
+assistant: You said 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 3388
+assistant: Kiran, there is no outage in your area. Your fiber box is not getting a signal; please check that the green cable is tight at the box, then tell me if your internet is back. Take your time.
+user: I checked the cable, still not working.
+assistant: Kiran, the internet is still not working, and the test found that your fiber box is not getting a signal after you checked the green cable. Shall I raise this ticket?
+user: Yes, please raise it.
+assistant: Your ticket number is A, T, 4, 6, 5, 4, 4. Our team will act on it within 24 hours. Would you like me to repeat the ticket number?
+user: No, thanks.
+assistant: Thank you for calling Airtel. Goodbye.
+
+  TOOL -> verify_account {"mobile": "9100000204", "account_last4": "3388"}
+  TOOL <- verify_account {"verified":true,"mobile":"9100000204","name":"Kiran Rao","plan":"Airtel Xstream Fiber 300","pincode":"400076","data_left_gb":3100,"data_total_gb":3300,"plan_expires_on":"2027-01-10","message":"Thank you, Kiran. You are on Airtel Xstream Fibe
+  TOOL -> check_outage {"pincode": "400076"}
+  TOOL <- check_outage {"pincode":"400076","area":"Powai, Mumbai","outage":false,"message":"There is no network outage in your area right now."}
+  TOOL -> run_line_test {"mobile": "9100000204"}
+  TOOL <- run_line_test {"mobile":"9100000204","result":"fault","fault_code":"ONT_LOS","fault_spoken":"Your fiber box is not getting a signal","self_fix":"Check that the green cable is tight at the box.","recommended_priority":"P2","message":"The test shows a problem
+  TOOL -> raise_ticket {"issue": "no_internet", "mobile": "9100000204", "summary": "Caller said the internet is not working. The test found that the fiber box is not getting a signal, and the caller checked that the green cable was tight.", "priority": "P2"}
+  TOOL <- raise_ticket {"created":true,"ticket_id":"AT-46544","mobile":"9100000204","issue":"no_internet","priority":"P2","sla":"within 24 hours","message":"I have raised ticket A T 4 6 5 4 4. Our team will act on it within 24 hours."}
+
+### 03a747ed-4fc0-48cb-9e3b-989c63e990c6 05:42:48 websocket queued 0.0s cost=0.0 end=None
+
+
+### f8f113e8-0fd4-4819-a4b3-c00d3b029a76 05:41:55 websocket completed 0.0s cost=2.35 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: 9100000999
+assistant: 9, 1, 0, 0, 0, 0, 0, 9, 9, 9. Is that right?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 1234
+assistant: I couldn’t find an account with that number. Please tell me your registered mobile number once more.
+user: 9100000999
+assistant: 9, 1, 0, 0, 0, 0, 0, 9, 9, 9. Is that right?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 1234
+assistant: I couldn’t find an account with that number, so this needs the support team. I can’t transfer calls from here. Thank you for calling, goodbye.
+
+  TOOL -> verify_account {"mobile": "9100000999", "account_last4": "1234"}
+  TOOL <- verify_account {"error":"ACCOUNT_NOT_FOUND","message":"I could not find an account with this mobile number.","status":404}
+  TOOL -> verify_account {"mobile": "9100000999", "account_last4": "1234"}
+  TOOL <- verify_account {"error":"ACCOUNT_NOT_FOUND","message":"I could not find an account with this mobile number.","status":404}
+
+### 14d16aee-d9ee-4035-a486-3d1ec1353b2a 05:42:35 websocket queued 0.0s cost=0.0 end=None
+
+
+### 21702820-74b6-44bb-b19b-5c01255765d1 05:41:55 websocket completed 0.0s cost=1.68 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: My internet is down
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: 9100000201
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 1. Is that right?
+user: Yes
+assistant: Please tell me the last four digits of your account number.
+user: 4821
+assistant: Rohit, there is a network outage in your area because of a fiber cut on the main line. We expect to fix it by 6 PM today. Is there anything else about this issue?
+user: Okay, that's all.
+assistant: Thank you for calling Airtel. Goodbye.
+
+  TOOL -> verify_account {"mobile": "9100000201", "account_last4": "4821"}
+  TOOL <- verify_account {"verified":true,"mobile":"9100000201","name":"Rohit Kumar","plan":"Airtel Xstream Fiber 100","pincode":"560034","data_left_gb":2875,"data_total_gb":3300,"plan_expires_on":"2027-01-15","message":"Thank you, Rohit. You are on Airtel Xstream Fi
+  TOOL -> check_outage {"pincode": "560034"}
+  TOOL <- check_outage {"pincode":"560034","area":"Koramangala, Bengaluru","outage":true,"cause":"Fiber cut on the main line","eta_spoken":"by 6 PM today","message":"There is a network outage in Koramangala, Bengaluru because of a fiber cut on the main line. We expec
+
+### 37b614fe-5bc2-42c0-b3d5-f61f1618272b 05:41:17 websocket completed 0.0s cost=0.64 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: 9100000204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 0f01f0a6-7941-4387-a50a-505936810c12 05:41:16 websocket completed 0.0s cost=0.65 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: +919100000204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### a35fb8e7-8824-45d4-9591-ad594376fb3b 05:41:17 websocket completed 0.0s cost=0.67 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me the registered mobile number.
+user: plus 91 91000 00201
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 1. Is that right?
+
+
+### c5b6e259-32e1-4f15-98ea-94af3a3f09c9 05:41:02 websocket completed 0.0s cost=0.69 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: zero 91000 00202
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 2. Is that right?
+
+
+### a66d70bc-9a85-44af-bd84-5664bb4ad378 05:41:02 websocket completed 0.0s cost=0.67 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: Plus 91 91000 00204
+assistant: 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 1778c4b1-b742-4a48-a274-661d4db4c613 05:41:02 websocket completed 0.0s cost=0.64 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: Plus 91 91000 00204
+assistant: 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 794867c7-fe2c-4a57-b33f-63757ff870c0 05:40:30 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I'm sorry about the trouble. Please tell me your registered mobile number.
+user: 9100000204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### be3f5964-8281-4250-af18-d6e52ec86d80 05:40:29 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: +919100000204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### b47efe1d-068d-43bc-998f-2720cab3f3e3 05:40:29 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I'm sorry about the trouble. Please tell me your registered mobile number.
+user: plus 91 91000 00201
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 1. Is that right?
+
+
+### efa4e0fa-da72-42c4-8c85-9bf89ebf3cde 05:40:16 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: zero 91000 00202
+assistant: I heard 0, 9, 1, 0, 0, 0, 0, 2, 0, 2. Is that right?
+
+
+### 2b693e73-8e6d-45dc-8a5c-065f76c190ac 05:40:15 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I'm sorry about the trouble. Please tell me your registered mobile number.
+user: Plus 91 91000 00204
+assistant: I heard 9, 1, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 6e957412-29e3-4d1c-a52c-1e35dfe2b6eb 05:40:15 websocket completed 0.0s cost=0.63 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I'm sorry about the trouble. May I have the registered mobile number, please?
+user: Plus 91 91000 00204
+assistant: I heard 9, 1, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### f9531c51-b84c-4c53-8e04-0e47e55347a2 05:39:42 websocket completed 0.0s cost=0.61 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please provide your registered mobile number.
+user: it is 91000, 00204
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### e82ee966-523e-42e7-98d8-640d67640f9c 05:39:41 websocket completed 0.0s cost=0.61 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: 9100000999
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 9, 9, 9. Is that right?
+
+
+### 43ebacc6-bdea-4cb1-b114-c9c5afecc426 05:39:41 websocket completed 0.0s cost=0.61 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: Plus 91 91000 00204
+assistant: I heard 9, 1, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### dd49152f-00f4-46b1-bb51-2979c2bac06d 05:39:27 websocket completed 0.0s cost=0.61 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me the registered mobile number.
+user: Plus 91 91000 00204
+assistant: I heard 9, 1, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 9d272a0f-7574-4a56-9ce1-ce0d9b256043 05:39:27 websocket completed 0.0s cost=0.62 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: I’m sorry about the trouble. Please tell me your registered mobile number.
+user: nine one zero zero zero zero zero two zero four
+assistant: I heard your number as 9, 1, 0, 0, 0, 0, 0, 2, 0, 4. Is that right?
+
+
+### 1a79c043-1b00-4ac8-a92f-87c4331df940 05:39:26 websocket completed 0.0s cost=0.61 end=user_hung_up
+assistant: Hi, this is Airtel internet support. I'm an AI assistant, and this call is recorded. How can I help you today?
+user: No internet
+assistant: Please tell me your registered mobile number.
+user: 9100000201
+assistant: I heard 9, 1, 0, 0, 0, 0, 0, 2, 0, 1. Is that right?
+

@@ -74,16 +74,17 @@
         }
       },
       "task_config": {
-        "hangup_after_silence": 25,
+        "hangup_after_silence": 60,
         "check_if_user_online": true,
-        "trigger_user_online_message_after": 12,
+        "trigger_user_online_message_after": 30,
         "call_terminate": 300,
         "number_of_words_for_interruption": 2,
         "incremental_delay": 400,
         "noise_cancellation_level": 85,
         "hangup_after_LLMCall": true,
-        "call_cancellation_prompt": "End the call when the agent has said goodbye, including after it explained that the caller needs a person from the support team. Also end it when the caller has clearly said goodbye. Never end it while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, or during a tool call.",
-        "call_hangup_message": "Thank you for calling Airtel internet support. Goodbye."
+        "call_cancellation_prompt": "End the call in either of these cases: the caller has clearly said goodbye or that they need nothing else; or the agent has said it will end the call here. Never end it while the agent is waiting for an answer, while a number is being given, while the caller is trying the self-fix, or during a tool call.",
+        "call_hangup_message": "If you still need help, please try again later. Thank you for calling Airtel internet support. Goodbye.",
+        "check_user_online_message": "I'm sorry, I can't hear you. I'm here and waiting for your reply. Please take your time."
       }
     }
   ]

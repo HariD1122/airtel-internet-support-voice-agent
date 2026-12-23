@@ -7,12 +7,16 @@
 <title>Airtel internet support voice agent - pitch</title>
 <style>
   @page { size: 1280px 720px; margin: 0; }
-  :root { --ink:#1b1b1f; --soft:#5a5a64; --line:#dcdce2; --red:#c8102e; --tint:#f5f5f7; }
+  :root { --ink:#112121; --soft:#52625f; --line:#d3ddda; --green:#11403b; --tint:#eaf2ef; }
   * { box-sizing:border-box; }
-  body { margin:0; background:#e9e9ed; color:var(--ink); font:24px/1.45 "Segoe UI", system-ui, sans-serif; }
+  body { margin:0; background:#dfe7e4; color:var(--ink); font:24px/1.45 "Segoe UI", system-ui, sans-serif; }
   section { position:relative; width:1280px; height:720px; margin:24px auto; padding:56px 72px 64px; background:#fff; overflow:hidden; break-after:page; }
   h1 { font-size:58px; line-height:1.1; margin:0 0 20px; letter-spacing:-.5px; }
-  h2 { font-size:38px; line-height:1.2; margin:0 0 28px; max-width:1080px; }
+  h2 { font-size:36px; line-height:1.2; margin:0 0 28px; max-width:985px; color:var(--green); }
+  .logo { position:absolute; top:52px; right:72px; width:120px; }
+  .big, th { color:var(--green); }
+  th { border-bottom:2px solid var(--green); }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   p { margin:0 0 16px; } .soft { color:var(--soft); } b { font-weight:650; }
   .src { position:absolute; left:72px; right:120px; bottom:22px; font-size:14px; line-height:1.35; color:var(--soft); }
   .n { position:absolute; right:72px; bottom:22px; font-size:14px; color:var(--soft); }
@@ -21,21 +25,25 @@
   .big + p { margin-top:10px; font-size:21px; }
   table { width:100%; border-collapse:collapse; font-size:20px; } th,td { text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); }
   th { font-weight:650; } .r { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; }
-  a { color:var(--red); } svg text { font:17px "Segoe UI", system-ui, sans-serif; fill:var(--ink); }
+  a { color:var(--green); } svg text { font:17px "Segoe UI", system-ui, sans-serif; fill:var(--ink); }
   .est { font-size:16px; color:var(--soft); }
   @media print { body { background:#fff; } section { margin:0; } }
 </style>
 </head>
 <body>
 
-<section style="display:flex;flex-direction:column;justify-content:center">
-  <h1>“My internet is not working”,<br>answered in one call</h1>
-  <p style="font-size:28px">A voice agent that finds the cause and gives one clear next step</p>
-  <p class="soft" style="margin-top:44px">For Airtel's head of customer support<br>Harikrishnan D &middot; PGP Cohort IV &middot; MSB_PGP27_053</p>
-  <div class="src">Mesa School case study on mock data. Not affiliated with or endorsed by Airtel.</div><div class="n">1</div>
+<section style="padding:0;display:grid;grid-template-columns:820px 1fr">
+  <div style="background:var(--green);color:#fff;padding:0 72px;display:flex;flex-direction:column;justify-content:center">
+    <h1>“My internet is not working”, answered in one call</h1>
+    <p style="font-size:28px">A voice agent that finds the cause and gives one clear next step</p>
+    <p style="margin-top:44px;color:#cfe0db">For Airtel's head of customer support<br>Harikrishnan D &middot; PGP Cohort IV &middot; MSB_PGP27_053</p>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center"><img src="mesa-logo.png" alt="Mesa School of Business" style="width:320px"></div>
+  <div class="src" style="left:72px;right:auto;width:680px;color:#cfe0db">Mesa School case study on mock data. Not affiliated with or endorsed by Airtel.</div><div class="n">1</div>
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>Every line fault can become a call, and each call starts with the same checks</h2>
   <div class="row c3">
     <div><div class="big">15.4 M</div><p>Airtel Homes customers <sup>1</sup></p></div>
@@ -49,6 +57,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>Voice fits because the customer's internet is the thing that is broken</h2>
   <div class="row c2">
     <div><p><b>Why voice</b></p><p>An app or chatbot needs data. A phone call does not.</p><p>The caller is at the router, hands busy, checking a cable.</p><p>The checks are fixed: account, data, outage, line. They need no judgement.</p></div>
@@ -58,6 +67,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>Try it: call the agent from your browser</h2>
   <p style="font-size:28px"><a href="https://harid1122.github.io/airtel-internet-support-voice-agent/">harid1122.github.io/airtel-internet-support-voice-agent</a></p>
   <table style="margin-top:24px">
@@ -71,22 +81,24 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>One question at a time, and nothing is created without a clear yes</h2>
   <svg viewBox="0 0 1136 440" width="1136" height="440" role="img" aria-label="Call flow from verification to ticket, with exits for outage, data used up and human requests">
-    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a5a64"/></marker></defs>
-    <g fill="#f5f5f7" stroke="#dcdce2" stroke-width="1.5">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#52625f"/></marker></defs>
+    <g fill="#eaf2ef" stroke="#d3ddda" stroke-width="1.5">
       <rect x="0" y="20" width="164" height="78" rx="8"/><rect x="194" y="20" width="164" height="78" rx="8"/><rect x="388" y="20" width="164" height="78" rx="8"/><rect x="582" y="20" width="164" height="78" rx="8"/><rect x="776" y="20" width="164" height="78" rx="8"/><rect x="970" y="20" width="164" height="78" rx="8"/></g>
-    <g fill="#fff" stroke="#c8102e" stroke-width="1.5"><rect x="0" y="190" width="164" height="96" rx="8"/><rect x="194" y="190" width="164" height="96" rx="8"/><rect x="388" y="190" width="164" height="96" rx="8"/><rect x="970" y="190" width="164" height="96" rx="8"/></g>
-    <g stroke="#5a5a64" stroke-width="1.8" marker-end="url(#a)"><path d="M164 59H192"/><path d="M358 59H386"/><path d="M552 59H580"/><path d="M746 59H774"/><path d="M940 59H968"/><path d="M82 98V188"/><path d="M276 98V188"/><path d="M470 98V188"/><path d="M1052 98V188"/></g>
+    <g fill="#fff" stroke="#11403b" stroke-width="1.5"><rect x="0" y="190" width="164" height="96" rx="8"/><rect x="194" y="190" width="164" height="96" rx="8"/><rect x="388" y="190" width="164" height="96" rx="8"/><rect x="970" y="190" width="164" height="96" rx="8"/></g>
+    <g stroke="#52625f" stroke-width="1.8" marker-end="url(#a)"><path d="M164 59H192"/><path d="M358 59H386"/><path d="M552 59H580"/><path d="M746 59H774"/><path d="M940 59H968"/><path d="M82 98V188"/><path d="M276 98V188"/><path d="M470 98V188"/><path d="M1052 98V188"/></g>
     <g text-anchor="middle">
       <text x="82" y="54">Verify number</text><text x="82" y="78">and last 4</text><text x="276" y="54">Data left?</text><text x="276" y="78">(same lookup)</text><text x="470" y="54">Area outage?</text><text x="470" y="78">by pincode</text><text x="664" y="54">Line test</text><text x="664" y="78">finds the fault</text><text x="858" y="54">One self-fix</text><text x="858" y="78">caller tries it</text><text x="1052" y="54">Summary,</text><text x="1052" y="78">then “yes”?</text>
       <text x="82" y="222">Wrong twice:</text><text x="82" y="246">share nothing,</text><text x="82" y="270">explain, end</text><text x="276" y="222">Used up:</text><text x="276" y="246">say so,</text><text x="276" y="270">give plan date</text><text x="470" y="222">Outage: cause</text><text x="470" y="246">and fix time.</text><text x="470" y="270">No ticket pushed</text><text x="1052" y="222">Ticket raised:</text><text x="1052" y="246">ID read slowly,</text><text x="1052" y="270">response time</text></g>
-    <rect x="0" y="344" width="1134" height="70" rx="8" fill="#1b1b1f"/><text x="567" y="386" text-anchor="middle" style="fill:#fff;font-size:20px">“I want a human” at any point: sums up the issue, says why it needs a person, ends the call</text>
+    <rect x="0" y="344" width="1134" height="70" rx="8" fill="#11403b"/><text x="567" y="386" text-anchor="middle" style="fill:#fff;font-size:20px">“I want a human” at any point: sums up the issue, says why it needs a person, ends the call</text>
   </svg>
   <div class="n">5</div>
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>Under the hood: four tools, one prompt, and no server of our own</h2>
   <table>
     <tr><th style="width:210px">Part</th><th style="width:330px">Choice</th><th>Why</th></tr>
@@ -101,6 +113,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>All 22 chat tests passed, and testing changed the build</h2>
   <div class="row" style="grid-template-columns:1.35fr 1fr">
     <table style="font-size:18px">
@@ -127,6 +140,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>At 1 lakh calls a month, it saves about ₹34 lakh a month if half the calls need no person</h2>
   <div class="row" style="grid-template-columns:1.25fr 1fr">
     <table>
@@ -144,6 +158,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>Three risks, and what already limits each one</h2>
   <table>
     <tr><th style="width:300px">Risk</th><th style="width:440px">In place today</th><th>Still needed before launch</th></tr>
@@ -155,6 +170,7 @@
 </section>
 
 <section>
+  <img class="logo" src="mesa-logo.png" alt="Mesa School of Business">
   <h2>The ask: a 4-week pilot in one city, on 5% of “no internet” calls</h2>
   <div class="row c2">
     <table>

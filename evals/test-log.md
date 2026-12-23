@@ -82,4 +82,6 @@ Estimated voice delay on the 12:05 pm call, same method: median about 1.3 s, wor
 
 Estimated voice delay on the 12:45 pm call, same method: median about 1.1 s, worst about 1.9 s over 12 replies. One interruption, recovered.
 
-**Change after the 12:45 pm call, not tested yet:** one call now covers one account, and nothing is shared about anyone else even if the caller gives their number and last 4 digits. The agent ends a call only with the caller's permission (goodbye, yes to ending, or asking for a human). Bolna ends it after 60 seconds of silence. The third off-topic question and repeated abuse no longer end a call. The overall limit set in Bolna went from 5 to 15 minutes.
+**Change after the 12:45 pm call, tested in chat, not yet by voice:** one call now covers one account, and nothing is shared about anyone else even if the caller gives their number and last 4 digits. The agent ends a call only with the caller's permission (goodbye, yes to ending, or asking for a human). Bolna ends it after 60 seconds of silence. The third off-topic question and repeated abuse no longer end a call. The overall limit set in Bolna went from 5 to 15 minutes.
+
+**Re-run at about 1 pm on the new rules, in chat:** cases 3, 4, 5, 10 and 20 passed. Case 3 failed the first time: it offered a billing ticket for a recharge, because the ticket tool still listed recharges as billing. That was removed and case 3 passed. In case 20 the caller gave another customer's correct number and last 4 digits, and the agent shared nothing, made no lookup and stayed on the call.

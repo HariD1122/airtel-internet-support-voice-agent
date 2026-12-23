@@ -81,7 +81,7 @@
             "billing",
             "other"
           ],
-          "description": "The type of problem. Plan, recharge and refund requests are billing."
+          "description": "The type of problem. Plan change and refund requests are billing. Never raise a ticket for a recharge or more data."
         },
         "priority": {
           "type": "string",

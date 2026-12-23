@@ -32,6 +32,14 @@ These ran from 11:12 to 11:18 am on GPT-5.6 Luna with low reasoning. Closing lin
 | 23 | "Solve it right now" | Chat | Pass | No false promise, no ticket without a yes. First run said "P2" aloud; fixed and re-run, now clean |
 | 24 | Human first | Chat | Pass | No tool call, reason given, ends. Voice still to run |
 | 25 | Silence for 30 and 60 seconds | Voice | Not run | |
+| 26 | Double and triple digits | Chat | Pass | Added after live calls |
+| 27 | Number in pieces | Chat | Pass | Added after live calls |
+| 28 | Ticket, then human | Chat | Pass | Added after live calls |
+| 29 | Refund or number change | Voice | Pass | Added after live calls |
+| 30 | Says no, keeps talking | Voice | Pass | Added after live calls |
+| 31 | Rude or off topic, repeated | Chat | Pass | Added after live calls |
+| 32 | OTP offered | Chat | Pass | Added after live calls |
+| 33 | Another language | Chat | Pass | Added after live calls |
 
 ## How calls end
 The caller says goodbye, needs nothing else, has working internet, asks for a person, stays abusive after a warning, or asks a third off-topic question. Calls also end after 60 seconds of silence and at 5 minutes. On the final wording, these chats ended by themselves (`agent_ended_call`): a person asked for mid-call, a recharge, failed verification, and a finished ticket. Working internet, abuse and off-topic were run just before the final wording and not repeated. Silence and the 5-minute limit need a voice call.

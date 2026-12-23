@@ -41,7 +41,7 @@ There is no backend of our own. The page uses a public web-call key that only st
 | [agent/prompt.md](agent/prompt.md) | System prompt |
 | [agent/tools.json](agent/tools.json), [transfer.json](agent/transfer.json) | Tool definitions |
 | [agent/config.json](agent/config.json) | Models, voice, timing |
-| [evals/eval-set.md](evals/eval-set.md) | 25 test cases |
+| [evals/eval-set.md](evals/eval-set.md) | 33 test cases |
 | [evals/test-log.md](evals/test-log.md) | Results, failures and fixes |
 | [NOTE.md](NOTE.md) | One-page note: delay, cost, business case |
 | [scripts/](scripts) | API check, agent push, reports, secret scan |

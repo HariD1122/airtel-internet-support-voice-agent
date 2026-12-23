@@ -8,7 +8,7 @@ An English voice agent for "my internet is not working" calls. It verifies the c
 
 | What was measured | Median | Worst |
 |---|---|---|
-| Voice, caller stops to agent starts (46 replies, 3 calls) | 1.1 s | 2.6 s |
+| Voice, caller stops to agent starts (64 replies, 4 calls) | 1.2 s | 2.6 s |
 | Language model only (53 chat replies) | 0.86 s | 1.79 s |
 
 The voice figure is an estimate: Bolna's logged first-word times for the model and the voice, plus the 0.4 s pause we wait after speech and about 0.04 s for transcription.
@@ -20,7 +20,8 @@ The voice figure is an estimate: Bolna's logged first-word times for the model a
 | Rohit, wrong last 4 digits | 94 s | $0.11 |
 | Rohit, outage and ticket | 344 s | $0.33 |
 | Kiran, line fault | 155 s | $0.17 |
-| **Average** | **198 s** | **$0.20 (₹19)** |
+| Kiran, on the new rules | 264 s | $0.25 |
+| **Average** | **214 s** | **$0.21 (₹20)** |
 
 This is $0.06 a minute, in line with Bolna's standard rate of $0.06 (₹5.57 at ₹92.82 a dollar).
 
@@ -37,7 +38,7 @@ It saves about ₹34 lakh a month if half the calls need no person. It breaks ev
 
 ## Test results and limits
 
-- 22 of 25 cases passed in chat. Slow tool, noise with interruption, and silence still need a voice call.
+- 30 of 33 cases passed, by chat or voice. Slow tool, noise with interruption, and silence still need a voice call.
 - Live transfer to a person is switched off. The agent says it is transferring, then the call ends and nobody is connected. The pilot turns transfer on.
 - Anyone who knows a customer's number and last 4 digits passes the check. A stronger check is needed before launch.
 

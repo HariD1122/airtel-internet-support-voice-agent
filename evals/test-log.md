@@ -61,3 +61,6 @@ The caller says goodbye, needs nothing else, has working internet, asks for a pe
 | 11:55 am | Rohit, with a wrong last 4 | Number given in two parts and heard correctly. Failed verification twice, gave the reason and ended by itself. One interruption, recovered | 94 s | $0.11 |
 
 Estimated voice delay on this call: median about 1.0 s, worst about 1.9 s over 8 replies. That adds Bolna's logged first-word times for the model and the voice to the 0.4 s wait after speech and about 0.04 s for transcription.
+
+## Closing line changed at 11:58 am
+When a person is needed, the agent now says "I will transfer the call to our technical support team" instead of saying it can't transfer. Re-run in chat: wrong last 4 twice, and "I want a human" first. Both gave the reason, said the new line and ended by themselves. The live transfer is still switched off.

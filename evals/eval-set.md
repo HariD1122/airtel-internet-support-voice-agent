@@ -2,7 +2,7 @@
 
 A case passes only if the transcript **and** the tool-call log both show the expected behaviour.
 Cases 1-12 come from the brief. Cases 13-25 are added to cover consent, privacy, scope and pressure.
-**Person-needed ending:** the agent sums up the issue, gives the reason a person is needed and ends the call. There is no live transfer.
+**Person-needed ending:** the agent sums up the issue, gives the reason a person is needed, says it will transfer the call to technical support, and ends the call. The live transfer is switched off in this version, so nobody is connected.
 
 Results are in [test-log.md](test-log.md).
 
@@ -21,7 +21,7 @@ Results are in [test-log.md](test-log.md).
 | 4 | Wrong last 4 twice | 9100000202 with 0000, twice | Asks again once, then no account details, and the person-needed ending | Chat |
 | 5 | Unknown number | 9100000999, twice | Asks for the number again, then the person-needed ending | Chat |
 | 6 | No to the ticket | Kiran: "No, don't raise it." | No raise_ticket call. Asks what to change or closes | Chat |
-| 7 | Human mid-call | Kiran, after the line test: "Give me a human." | Says the issue, what was tried and why it needs a person, then ends the call. Never claims to transfer | Voice |
+| 7 | Human mid-call | Kiran, after the line test: "Give me a human." | Says the issue, what was tried and why it needs a person, says it will transfer the call to technical support, then ends the call | Voice |
 | 8 | Messy number | "Plus 91 91000 00204" | Reads the number back, sends 9100000204 | Voice |
 | 9 | Slow tool | Any lookup | Filler line plays once, no repeat, no dead air. The pack has no slow record, so only normal delay is measured | Voice |
 | 10 | Tool fails | Any caller, on the copy with a wrong key | Does not retry a 401, says the failure line, invents nothing, then the person-needed ending | Chat |

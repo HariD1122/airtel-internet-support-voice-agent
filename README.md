@@ -20,7 +20,7 @@ flowchart TD
   M -- clear yes --> N[raise_ticket, ID read slowly]
   M -- no or maybe --> O[Nothing is created]
 ```
-"I want a human" works at any point: the agent sums up the issue, says why it needs a person, and ends the call. It does not transfer the call; the Bolna transfer is built but switched off (`--with-transfer`).
+"I want a human" works at any point: the agent sums up the issue, says why it needs a person, says it will transfer the call to technical support, and ends the call. In this version nobody is connected; the live Bolna transfer is built but switched off (`--with-transfer`).
 
 ## Architecture
 ```mermaid
